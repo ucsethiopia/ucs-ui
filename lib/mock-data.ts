@@ -265,22 +265,25 @@ export const clientLogos: ClientLogo[] = [
     id: "3",
     name: "Commercial Bank of Ethiopia",
     logo: "/images/logos/clients/commercial-bank-of-ethiopia.png",
-    logoBoxClass: "h-12 md:h-16",
+    logoBoxClass: "h-15 md:h-21",
   },
   {
     id: "4",
     name: "Oromia Bank",
     logo: "/images/logos/clients/oromia-bank.png",
+    logoBoxClass: "h-8 md:h-12 scale-110",
   },
   {
     id: "5",
     name: "Global Bank Ethiopia",
     logo: "/images/logos/clients/global-bank.png",
+    logoBoxClass: "h-10 md:h-14",
   },
   {
     id: "6",
     name: "VisionFund Microfinance",
     logo: "/images/logos/clients/visionfund-microfinance.png",
+    logoBoxClass: "h-8 md:h-12 scale-120",
   },
   {
     id: "7",
@@ -315,12 +318,13 @@ export const clientLogos: ClientLogo[] = [
     id: "19",
     name: "Kenera International Trading PLC",
     logo: "/images/logos/clients/kenera.png",
+    logoBoxClass: "h-12 md:h-17",
   },
   {
     id: "20",
     name: "Wegagen Bank",
     logo: "/images/logos/clients/wegagen-bank.png",
-    logoBoxClass: "h-12 md:h-16",
+    logoBoxClass: "h-14 md:h-19",
   },
   {
     id: "21",
@@ -336,13 +340,13 @@ export const clientLogos: ClientLogo[] = [
     id: "9",
     name: "Ministry of Agriculture",
     logo: "/images/logos/clients/ministry-of-agriculture.png",
-    logoBoxClass: "h-12 md:h-16",
+    logoBoxClass: "h-14 md:h-20",
   },
   {
     id: "10",
     name: "Ethiopian Water Technology Institute",
     logo: "/images/logos/clients/ethiopian-water-technology-institute.png",
-    logoBoxClass: "h-12 md:h-16",
+    logoBoxClass: "h-14 md:h-20",
   },
   {
     id: "11",
@@ -366,7 +370,7 @@ export const clientLogos: ClientLogo[] = [
     id: "14",
     name: "DH GEDA Trade and Industry",
     logo: "/images/logos/clients/dh-geda.png",
-    logoBoxClass: "h-12 md:h-16",
+    logoBoxClass: "h-14 md:h-20",
   },
   {
     id: "15",
