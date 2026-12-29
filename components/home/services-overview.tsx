@@ -16,14 +16,14 @@ import { cn } from "@/lib/utils";
 import { Container } from "@/components/shared/container";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Training: GraduationCap,
+  "Capacity Development": GraduationCap,
   "Consulting & Advisory": Lightbulb,
   "Research & Publication": FileSearch,
   "Communication & Promotion": Megaphone,
 };
 
 const TITLE_TO_SLUG: Record<string, string> = {
-  Training: "training",
+  "Capacity Development": "training",
   "Consulting & Advisory": "advisory",
   "Research & Publication": "research",
   "Communication & Promotion": "communication",

@@ -18,10 +18,10 @@ const FLAGS: Record<string, string> = {
   cny: "🇨🇳",
 };
 
-// While the client logo marquee is also on screen, two strips scrolling at
-// different speeds compete for attention; the ticker eases down to this rate.
+// While the client logo marquee is also on screen, two scrolling strips compete
+// for attention; the ticker eases to a stop and resumes once the logos leave.
 const FULL_SPEED = 1;
-const CALM_SPEED = 0.4;
+const STOPPED = 0;
 
 const FX_LABELS: Record<string, string> = {
   usd: "USD/ETB",
@@ -81,7 +81,7 @@ export function TickerBar() {
 
   useAnimationPlaybackRate(
     trackRef,
-    clientMarqueeInView ? CALM_SPEED : FULL_SPEED,
+    clientMarqueeInView ? STOPPED : FULL_SPEED,
     !loading && !!data,
   );
 

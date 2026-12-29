@@ -36,45 +36,48 @@ function ClientLogo({
 
   return (
     <div className="group relative flex flex-col items-center justify-center h-16 w-32 md:h-20 md:w-40 flex-shrink-0 px-3 cursor-pointer transition-transform duration-300 hover:scale-110">
-      {/* Logo area */}
-      <div
-        className={cn(
-          "relative w-full brightness-95 group-hover:brightness-125 transition-[filter] duration-300",
-          logoBoxClass ?? "h-8 md:h-12",
-        )}
-      >
-        {logo && !imgError ? (
-          <>
-            <Image
-              src={logo}
-              alt={name}
-              fill
-              className={cn("object-contain", logoDark && "dark:hidden")}
-              onError={() => setImgError(true)}
-              sizes="160px"
-            />
-            {logoDark && (
+      <div className="relative w-full">
+        {/* Logo area */}
+        <div
+          className={cn(
+            "relative w-full brightness-95 group-hover:brightness-125 transition-[filter] duration-300",
+            logoBoxClass ?? "h-8 md:h-12",
+          )}
+        >
+          {logo && !imgError ? (
+            <>
               <Image
-                src={logoDark}
+                src={logo}
                 alt={name}
                 fill
-                className="object-contain hidden dark:block"
+                className={cn("object-contain", logoDark && "dark:hidden")}
+                onError={() => setImgError(true)}
                 sizes="160px"
               />
-            )}
-          </>
-        ) : (
-          <div className="flex h-full items-center justify-center">
-            <span className="text-xs font-semibold text-muted-foreground tracking-wider">
-              {initials}
-            </span>
-          </div>
-        )}
+              {logoDark && (
+                <Image
+                  src={logoDark}
+                  alt={name}
+                  fill
+                  className="object-contain hidden dark:block"
+                  sizes="160px"
+                />
+              )}
+            </>
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <span className="text-xs font-semibold text-muted-foreground tracking-wider">
+                {initials}
+              </span>
+            </div>
+          )}
+        </div>
+        {/* Company name: fades up on hover. Out of flow so names can wrap in
+            full without shifting the logo. */}
+        <span className="absolute top-full -inset-x-3 mt-0.5 text-[10px] font-medium text-center text-balance text-foreground/60 leading-tight opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
+          {name}
+        </span>
       </div>
-      {/* Company name — fades up on hover */}
-      <span className="mt-0.5 text-[10px] font-medium text-center text-foreground/60 leading-tight opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 line-clamp-1 w-full">
-        {name}
-      </span>
     </div>
   );
 }
@@ -93,7 +96,7 @@ export function ClientMarquee() {
     setClientMarqueeInView(trackInView);
   }, [trackInView, setClientMarqueeInView]);
 
-  // Restore the ticker's speed if the marquee unmounts while on screen.
+  // Restart the ticker if the marquee unmounts while on screen.
   useEffect(() => () => setClientMarqueeInView(false), [setClientMarqueeInView]);
 
   return (
@@ -119,7 +122,7 @@ export function ClientMarquee() {
 
         {/* Marquee Container */}
         <div
-          className="relative rounded-sm bg-gradient-to-b from-transparent via-background/40 to-transparent select-none [-webkit-touch-callout:none]"
+          className="relative -mb-4 rounded-sm bg-gradient-to-b from-transparent via-background/40 to-transparent select-none [-webkit-touch-callout:none]"
           {...pressHandlers}
         >
           {/* Edge overlays — gradient colour fade */}
@@ -136,10 +139,10 @@ export function ClientMarquee() {
             ))}
           </ul>
 
-          {/* Scrolling Track */}
+          {/* Scrolling Track: extra bottom padding leaves room for two-line names */}
           <div ref={trackRef} className="overflow-hidden" aria-hidden="true">
             <div
-              className="flex w-max animate-client-marquee py-5"
+              className="flex w-max animate-client-marquee pt-5 pb-9"
               style={{ animationPlayState: paused ? "paused" : "running" }}
             >
               {duplicatedClients.map((client, index) => (

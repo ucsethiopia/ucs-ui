@@ -45,17 +45,22 @@ const iconMap: Record<
   string,
   React.ComponentType<{ className?: string; size?: number }>
 > = {
-  Training: GraduationCap,
+  "Capacity Development": GraduationCap,
   "Consulting & Advisory": Compass,
   "Research & Publication": BookOpen,
   "Communication & Promotion": Megaphone,
 };
 
 const TITLE_TO_SLUG: Record<string, string> = {
-  Training: "training",
+  "Capacity Development": "training",
   "Consulting & Advisory": "advisory",
   "Research & Publication": "research",
   "Communication & Promotion": "communication",
+};
+
+// Mobile tabs show the first word of the title unless a label is set here.
+const MOBILE_TAB_LABEL: Record<string, string> = {
+  "Capacity Development": "Capacity Development",
 };
 
 export function ServicePillars({ services }: ServicePillarsProps) {
@@ -74,8 +79,7 @@ export function ServicePillars({ services }: ServicePillarsProps) {
     return () => window.removeEventListener("hashchange", applyHash);
   }, [services]);
   const ActiveIcon = iconMap[activeService.title] || GraduationCap;
-  const hasTrainingCategories =
-    activeService.title === "Training" && activeService.trainingCategories;
+  const hasTrainingCategories = Boolean(activeService.trainingCategories);
 
   const headerRef = useRef(null);
   const isHeaderVisible = useInView(headerRef, { once: true, margin: "-80px" });
@@ -130,7 +134,9 @@ export function ServicePillars({ services }: ServicePillarsProps) {
               >
                 <Icon size={15} />
                 <span className="hidden sm:inline">{service.title}</span>
-                <span className="sm:hidden">{service.title.split(" ")[0]}</span>
+                <span className="sm:hidden">
+                  {MOBILE_TAB_LABEL[service.title] ?? service.title.split(" ")[0]}
+                </span>
               </button>
             );
           })}
@@ -157,9 +163,6 @@ export function ServicePillars({ services }: ServicePillarsProps) {
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
                   {activeService.title}
                 </h3>
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
-                  {String(activeIndex + 1).padStart(2, "0")} / 04
-                </p>
               </div>
             </motion.div>
             </AnimatePresence>
@@ -189,7 +192,7 @@ export function ServicePillars({ services }: ServicePillarsProps) {
                   {activeService.description}
                 </p>
                 <p className="text-sm font-semibold uppercase tracking-widest text-foreground mb-4">
-                  Training Programs
+                  Capacity Development Programs
                 </p>
                 <Accordion type="single" collapsible className="w-full">
                   {activeService.trainingCategories!.map((category) => (
