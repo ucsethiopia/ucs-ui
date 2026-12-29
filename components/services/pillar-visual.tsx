@@ -31,7 +31,7 @@ const pillarConfig: Record<
     pattern: "orbit" | "grid" | "flow" | "scatter";
   }
 > = {
-  Training: {
+  "Capacity Development": {
     gradient: "from-gold-500/20 via-gold-500/5 to-transparent",
     icons: [GraduationCap, Users, Lightbulb, Target],
     pattern: "orbit",
@@ -320,7 +320,7 @@ function ScatterPattern({
 }
 
 export function PillarVisual({ pillar, className }: PillarVisualProps) {
-  const config = pillarConfig[pillar] || pillarConfig["Training"];
+  const config = pillarConfig[pillar] || pillarConfig["Capacity Development"];
 
   const PatternComponent = {
     orbit: OrbitPattern,

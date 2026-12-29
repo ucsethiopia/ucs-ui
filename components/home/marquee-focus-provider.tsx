@@ -4,7 +4,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 
 // Shared state for the two scrolling strips on the home page:
 // - whether the client logo marquee is on screen, so the fixed FX ticker can
-//   ease off while both strips are visible at the same time;
+//   stop while both strips are visible at the same time;
 // - whether the visitor has paused all scrolling with the ticker's pause
 //   button (WCAG 2.2.2), which stops both strips until pressed again.
 interface MarqueeFocusValue {

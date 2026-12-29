@@ -28,7 +28,7 @@ const footerLinks = {
     { href: "/contact", label: "Contact" },
   ],
   services: [
-    { href: "/services#training", label: "Training" },
+    { href: "/services#training", label: "Capacity Development" },
     { href: "/services#advisory", label: "Consulting & Advisory" },
     { href: "/services#research", label: "Research & Publication" },
     { href: "/services#communication", label: "Communication & Promotion" },

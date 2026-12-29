@@ -305,6 +305,13 @@ export const clientLogos: ClientLogo[] = [
     logoBoxClass: "h-14 md:h-20 group-hover:brightness-100",
   },
   {
+    id: "24",
+    name: "Ethiopian Insurance Corporation",
+    logo: "/images/logos/clients/eic.png",
+    // Circular badge: needs the taller box to read at the same optical size.
+    logoBoxClass: "h-14 md:h-20",
+  },
+  {
     id: "19",
     name: "Kenera International Trading PLC",
     logo: "/images/logos/clients/kenera.png",
@@ -320,7 +327,8 @@ export const clientLogos: ClientLogo[] = [
     name: "Kerchanshe Group",
     logo: "/images/logos/clients/kerchanshe-group.png",
     logoDark: "/images/logos/clients/kerchanshe-group-dark.png",
-    logoBoxClass: "h-14 md:h-20 scale-125",
+    // Real height rather than scale, so the hover name clears the logo.
+    logoBoxClass: "h-17.5 md:h-25",
   },
 
   // Government and development agencies
@@ -491,7 +499,7 @@ export const strategicPartners: Partner[] = [
 export const servicePillars: ServicePillar[] = [
   {
     id: "1",
-    title: "Training",
+    title: "Capacity Development",
     description:
       "UCS provides training services to help organizations develop the cutting-edge knowledge and skills needed to remain abreast of the latest learning curve.",
     offerings: [
@@ -571,6 +579,11 @@ export const researchPublications: PublicationCover[] = [
     src: "/publications/awash-30th-anniversary.png",
     title: "30th Anniversary Book",
     subtitle: "Awash Bank & Insurance, 1994–2024",
+  },
+  {
+    src: "/publications/eic-50th-anniversary.png",
+    title: "50th Anniversary Book",
+    subtitle: "Ethiopian Insurance Corporation",
   },
 ];
 

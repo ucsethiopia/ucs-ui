@@ -138,7 +138,7 @@ export default function AboutPage() {
                     },
                     {
                       year: "2014",
-                      title: "Training Division Launched",
+                      title: "Capacity Development Launched",
                       desc: "Expanded into professional development, delivering first cohort of executive leadership programs.",
                     },
                     {
