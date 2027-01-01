@@ -327,6 +327,20 @@ export const clientLogos: ClientLogo[] = [
     logoBoxClass: "h-14 md:h-19",
   },
   {
+    id: "25",
+    name: "Gadaa Bank S.C.",
+    logo: "/images/logos/clients/gadaa-bank.png",
+    // Circular badge: needs the taller box to read at the same optical size.
+    logoBoxClass: "h-14 md:h-20",
+  },
+  {
+    id: "26",
+    name: "Tsehay Bank",
+    logo: "/images/logos/clients/tsehay-bank.png",
+    logoDark: "/images/logos/clients/tsehay-bank-dark.png",
+    logoBoxClass: "h-8 md:h-12 scale-110",
+  },
+  {
     id: "21",
     name: "Kerchanshe Group",
     logo: "/images/logos/clients/kerchanshe-group.png",
